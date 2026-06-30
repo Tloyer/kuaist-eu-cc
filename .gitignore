@@ -1,0 +1,27 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+# OS / editor noise
+.DS_Store
+
+# Runtime data
+data/*
+!data/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# Local configuration with device codes, domains, and runtime secrets
+config/settings.json
+cloudflare/receiver-gateway/wrangler.toml
+
+# Cloudflare local dev state
+cloudflare/receiver-gateway/.wrangler/
+
+# Generated desktop bundle resources
+src-tauri/resources/
+
+# Build outputs and logs
+*.dmg
+*.app
+*.log

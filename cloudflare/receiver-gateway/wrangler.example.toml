@@ -1,0 +1,15 @@
+name = "receiver-gateway"
+main = "src/index.js"
+compatibility_date = "2026-06-30"
+
+# Option A: workers.dev subdomain
+# workers_dev = true
+
+# Option B: custom domain
+# routes = [
+#   { pattern = "go.example.com", custom_domain = true }
+# ]
+
+[[kv_namespaces]]
+binding = "DEVICES"
+id = "YOUR_KV_NAMESPACE_ID"

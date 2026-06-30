@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发送到快收台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="mobile-body">
+  <main class="phone-shell">
+    <section class="phone-card">
+      <section class="receiver-identity compact" aria-label="接收设备">
+        <span class="receiver-mark" aria-hidden="true">收</span>
+        <div>
+          <p>快收台</p>
+          <h1>发送资料到电脑</h1>
+        </div>
+      </section>
+
+      <section class="message-composer" aria-label="发送文本消息">
+        <label for="senderName">我的设备名</label>
+        <input id="senderName" type="text" maxlength="40" autocomplete="nickname">
+        <label for="textMessage">文本消息</label>
+        <textarea id="textMessage" rows="4" maxlength="2000" placeholder="输入要发送到电脑的文字，例如客户姓名、备注、取件号码..."></textarea>
+        <button id="sendTextBtn" class="send-button secondary-send" type="button">发送文本</button>
+        <div id="textMessageBox" class="message-box" hidden></div>
+      </section>
+
+      <section class="mobile-chat-panel" aria-label="实时消息">
+        <div class="mobile-section-head">
+          <h2>实时消息</h2>
+          <span id="mobileMessageCount">0 条</span>
+        </div>
+        <div id="mobileMessageList" class="mobile-message-list">
+          <div class="mobile-empty">暂无消息</div>
+        </div>
+      </section>
+
+      <label class="drop-zone" for="fileInput">
+        <span class="drop-icon">+</span>
+        <strong>选择文件</strong>
+        <small id="fileSummary">支持任意格式，可一次选择多个</small>
+      </label>
+      <input id="fileInput" type="file" name="files" multiple hidden>
+
+      <div id="selectedList" class="selected-list" hidden></div>
+
+      <button id="uploadBtn" class="send-button" type="button">开始发送</button>
+
+      <div class="progress-box" aria-live="polite">
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <span id="progressText">等待选择文件</span>
+      </div>
+
+      <div id="messageBox" class="message-box" hidden></div>
+
+      <div id="resultBox" class="result-box" hidden>
+        <h2>已发送</h2>
+        <ul id="resultList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快收台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="shell-body">
+  <main class="receiver-shell">
+    <nav class="topbar">
+      <a class="brand" href="/">
+        <span class="orbit-logo" aria-hidden="true"><span></span></span>
+        <span>快收台</span>
+      </a>
+      <div class="nav-actions">
+        <span class="status-chip"><span></span>接收中</span>
+      </div>
+    </nav>
+
+    <section class="hero-board" aria-label="文件接收工作台">
+      <div class="device-card">
+        <div class="device-head">
+          <div>
+            <p class="caption">当前设备</p>
+            <h1 id="deviceName">Fast Papaya</h1>
+          </div>
+          <span id="deviceCode" class="device-code">#3456</span>
+        </div>
+
+        <div class="device-ring" aria-hidden="true">
+          <span class="ring-outer"></span>
+          <span class="ring-core"></span>
+        </div>
+
+        <div class="device-meta">
+          <div>
+            <span>本机地址</span>
+            <strong id="lanIp">读取中...</strong>
+          </div>
+          <div>
+            <span>保存目录</span>
+            <strong id="uploadDir">读取中...</strong>
+          </div>
+          <div class="path-setting">
+            <span>修改保存目录</span>
+            <input id="uploadDirInput" type="text" placeholder="输入文件保存路径">
+            <button id="saveUploadDirBtn" type="button">保存路径</button>
+          </div>
+        </div>
+
+        <div class="public-setting">
+          <div class="setting-head">
+            <div>
+              <span>公网入口</span>
+              <strong id="publicStateText">未启动</strong>
+            </div>
+            <button id="publicToggleBtn" type="button">启动公网入口</button>
+          </div>
+          <label for="deviceSlugInput">设备码</label>
+          <input id="deviceSlugInput" type="text" placeholder="例如 adam-print">
+          <label for="accessCodeInput">接收码</label>
+          <input id="accessCodeInput" type="text" placeholder="例如 123A89">
+          <label for="registryEndpointInput">固定入口服务</label>
+          <input id="registryEndpointInput" type="text" placeholder="可选：Cloudflare Worker 地址">
+          <button id="savePublicSettingsBtn" class="secondary-action" type="button">保存入口配置</button>
+        </div>
+      </div>
+
+      <div class="receive-window">
+        <div class="window-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <strong>Receiving files</strong>
+        </div>
+
+        <div class="window-content">
+          <div class="receive-head">
+            <div>
+              <p class="caption">上传入口</p>
+              <h2>扫码或复制链接发送给对方</h2>
+            </div>
+            <span id="networkMode" class="mode-badge">本地网络</span>
+          </div>
+
+          <div class="share-layout">
+            <div class="qr-frame">
+              <img id="qrImage" alt="上传二维码">
+            </div>
+            <div class="share-info">
+              <label for="uploadUrl">上传链接</label>
+              <div class="link-box">
+                <input id="uploadUrl" value="加载中..." readonly>
+                <button id="copyLinkBtn" type="button">复制</button>
+              </div>
+              <p id="shareHint">同一 Wi-Fi 下可扫码上传；配置公网地址后，可把链接发给外地客户。</p>
+              <div class="button-row">
+                <button id="downloadQrBtn" class="text-button" type="button">下载二维码</button>
+                <button id="refreshBtn" class="text-button" type="button">刷新记录</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div>
+              <span>Total received</span>
+              <strong id="recordCount">0 个文件</strong>
+            </div>
+            <div class="progress-track slim">
+              <span id="receiveMeter"></span>
+            </div>
+          </div>
+
+          <section class="chat-panel" aria-label="文本消息">
+            <div class="panel-head">
+              <h3>文本消息</h3>
+              <span id="messageCount">0 条消息</span>
+            </div>
+            <div id="messageList" class="message-list">
+              <div class="empty-state">等待接收文本消息</div>
+            </div>
+            <div class="admin-composer">
+              <input id="adminSenderName" type="text" value="电脑端" maxlength="40" aria-label="发送设备名">
+              <textarea id="adminTextMessage" rows="1" maxlength="2000" placeholder="从电脑端发送消息给所有打开上传页的人..."></textarea>
+              <button id="adminSendTextBtn" type="button">发送</button>
+            </div>
+          </section>
+
+          <section class="file-panel" aria-label="最近上传记录">
+            <div class="panel-head">
+              <h3>最近上传</h3>
+              <span>最多显示 100 条</span>
+            </div>
+            <div id="fileList" class="file-list">
+              <div class="empty-state">正在读取上传记录...</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="previewModal" class="preview-modal" hidden>
+    <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="preview-head">
+        <strong id="previewTitle">文件预览</strong>
+        <button id="closePreviewBtn" type="button">关闭</button>
+      </div>
+      <iframe id="previewFrame" title="文件预览"></iframe>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

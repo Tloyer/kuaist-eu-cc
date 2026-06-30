@@ -1,0 +1,13 @@
+[package]
+name = "quick-receiver-desktop"
+version = "0.1.0"
+description = "快收台桌面端"
+authors = ["快收台"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

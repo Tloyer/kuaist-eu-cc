@@ -1,0 +1,35 @@
+{
+  "port": 3456,
+  "uploadDir": "uploads",
+  "maxFileSizeMB": 100,
+  "allowAllFileTypes": true,
+  "publicBaseUrl": "",
+  "accessCode": "123456",
+  "registry": {
+    "enabled": false,
+    "endpoint": "",
+    "deviceSlug": "admin",
+    "deviceName": "admin",
+    "adminSecret": ""
+  },
+  "allowedExtensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".webp",
+    ".md",
+    ".markdown",
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".txt",
+    ".zip",
+    ".rar",
+    ".7z"
+  ]
+}
